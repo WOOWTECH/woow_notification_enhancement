@@ -24,8 +24,8 @@ Usage:
 2. Select "Handle by both ways" under Notification section
 3. Now you will receive notifications in both email and Odoo inbox
     """,
-    'author': 'WOOW Tech',
-    'website': 'https://woowtech.io',
+    'author': 'WOOWTECH',
+    'website': 'https://github.com/WOOWTECH/woow_notification_enhancement',
     'depends': ['mail'],
     'data': [
         'views/res_users_views.xml',
