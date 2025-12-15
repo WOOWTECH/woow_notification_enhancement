@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Update help text for notification_type field to include 'both' option -->
+    <record id="view_users_form_simple_modif_notification_both" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.notification.both</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="mail.view_users_form_simple_modif_mail"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='notification_type']" position="attributes">
+                <attribute name="help">Policy on how to handle Chatter notifications:
+- Handle by Emails: notifications are sent to your email address
+- Handle in Odoo: notifications appear in your Odoo Inbox
+- Handle by both ways: notifications are sent to BOTH your email AND Odoo Inbox</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
