@@ -1,0 +1,37 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'Notification Enhancement - Both Ways',
+    'version': '18.0.1.0.0',
+    'category': 'Productivity/Discuss',
+    'summary': 'Add "Handle by both ways" notification option',
+    'description': """
+Notification Enhancement - Both Ways
+=====================================
+
+This module adds a new notification preference "Handle by both ways" that
+delivers messages to users via both email AND Odoo inbox simultaneously.
+
+Features:
+---------
+* New notification option: "Handle by both ways"
+* Users receive notifications in both their email and Odoo inbox
+* Only available for internal users (not portal users)
+* Seamlessly integrates with existing notification system
+
+Usage:
+------
+1. Go to User Preferences
+2. Select "Handle by both ways" under Notification section
+3. Now you will receive notifications in both email and Odoo inbox
+    """,
+    'author': 'WOOW Tech',
+    'website': 'https://woowtech.io',
+    'depends': ['mail'],
+    'data': [
+        'views/res_users_views.xml',
+    ],
+    'installable': True,
+    'application': False,
+    'auto_install': False,
+    'license': 'LGPL-3',
+}
