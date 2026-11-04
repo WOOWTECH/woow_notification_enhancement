@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
+from odoo import Command
 from odoo.addons.mail.tests.common import MailCommon
 from odoo.tests import tagged
-from odoo.exceptions import ValidationError
 from psycopg2 import IntegrityError
 from odoo.tools import mute_logger
 
@@ -115,3 +115,33 @@ class TestBothNotificationType(MailCommon):
         # Change back to email
         user.notification_type = 'email'
         self.assertEqual(user.notification_type, 'email')
+
+    def test_08_both_kept_on_unrelated_group_change(self):
+        """Changing the groups of a dual user keeps the preference.
+
+        Core derives 'inbox' from the inbox group, which dual users are in:
+        without care, any group change would silently turn 'both' into 'inbox'.
+        """
+        user = self.env['res.users'].create({
+            'name': 'Test Group Change',
+            'login': 'test_group_change',
+            'email': 'test_group_change@example.com',
+            'notification_type': 'both',
+        })
+        user.write({'groups_id': [Command.link(self.env.ref('base.group_partner_manager').id)]})
+        self.assertEqual(user.notification_type, 'both')
+        self.assertIn(self.env.ref('mail.group_mail_notification_type_inbox'), user.groups_id)
+
+    def test_09_user_sets_both_in_preferences(self):
+        """A user can choose 'both' in their own preferences."""
+        user = self.env['res.users'].create({
+            'name': 'Test Preferences',
+            'login': 'test_preferences',
+            'email': 'test_preferences@example.com',
+        })
+        user.with_user(user).write({'notification_type': 'both'})
+        self.assertEqual(user.notification_type, 'both')
+        self.assertIn(self.env.ref('mail.group_mail_notification_type_inbox'), user.groups_id)
+        user.with_user(user).write({'notification_type': 'email'})
+        self.assertEqual(user.notification_type, 'email')
+        self.assertNotIn(self.env.ref('mail.group_mail_notification_type_inbox'), user.groups_id)

@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
+# Copyright 2025-2026 WOOWTECH. License LGPL-3 (see LICENSE at the repository root).
 from odoo import api, fields, models, Command
+
+# res.users.notification_type value added by this module: Inbox and Email
+NOTIFICATION_TYPE_BOTH = 'both'
 
 
 class ResUsers(models.Model):
@@ -7,8 +11,8 @@ class ResUsers(models.Model):
     _inherit = 'res.users'
 
     notification_type = fields.Selection(
-        selection_add=[('both', 'Handle by both ways')],
-        ondelete={'both': 'set default'},
+        selection_add=[(NOTIFICATION_TYPE_BOTH, 'Handle by both ways')],
+        ondelete={NOTIFICATION_TYPE_BOTH: 'set default'},
     )
 
     _sql_constraints = [(
@@ -19,36 +23,31 @@ class ResUsers(models.Model):
 
     @api.depends('share', 'groups_id')
     def _compute_notification_type(self):
-        """Override to handle 'both' type when user becomes portal.
+        """Keep the dual preference of internal users.
 
-        When an internal user with 'both' notification type is converted to
-        portal user, their notification type must change to 'email' since
-        portal users cannot receive inbox notifications.
+        Core derives 'inbox' from membership of the inbox notification group,
+        which dual users also belong to: left to core, any change of groups
+        (or the user creation itself) would silently turn 'both' into 'inbox'.
+        Share users cannot be dual (SQL constraint) and fall back to 'email',
+        as core does for 'inbox'.
         """
-        super()._compute_notification_type()
-        # Convert 'both' to 'email' when user becomes portal
-        portal_with_both = self.filtered_domain([
-            ('share', '=', True),
-            ('notification_type', '=', 'both')
-        ])
-        if portal_with_both:
-            portal_with_both.notification_type = 'email'
+        internal_dual_users = self.filtered(
+            lambda user: user.notification_type == NOTIFICATION_TYPE_BOTH and not user.share
+        )
+        super(ResUsers, self - internal_dual_users)._compute_notification_type()
+        self.filtered_domain([
+            ('share', '=', True), ('notification_type', '=', NOTIFICATION_TYPE_BOTH),
+        ]).notification_type = 'email'
 
     def _inverse_notification_type(self):
-        """Override to handle 'both' type group assignment.
+        """Put dual users in the inbox notification group, like inbox users.
 
-        Users with 'both' notification type need to be in the inbox group
-        to receive inbox notifications. This method ensures they are added
-        to the appropriate group.
+        Core's inverse would remove that group from them (they are not
+        'inbox' users), so it only handles the other users.
         """
-        both_users = self.filtered(lambda u: u.notification_type == 'both')
-        other_users = self - both_users
-
-        # 'both' users need inbox group for inbox functionality
-        if both_users:
+        dual_users = self.filtered(lambda u: u.notification_type == NOTIFICATION_TYPE_BOTH)
+        if dual_users:
             inbox_group = self.env.ref('mail.group_mail_notification_type_inbox')
-            both_users.write({"groups_id": [Command.link(inbox_group.id)]})
-
-        # Let parent handle 'inbox' and 'email' users
-        if other_users:
+            dual_users.write({"groups_id": [Command.link(inbox_group.id)]})
+        if other_users := self - dual_users:
             super(ResUsers, other_users)._inverse_notification_type()
