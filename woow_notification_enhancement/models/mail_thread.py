@@ -25,8 +25,9 @@ def _recipients_as(recipients_data, notif):
 class MailThread(models.AbstractModel):
     """Notify 'Handle by both ways' users through both core channels.
 
-    Odoo's own methods do all the work: ``_notify_thread_by_inbox`` treats the
-    dual users as inbox recipients (unread notification, Inbox bus update) and
+    Odoo's own methods do all the work: ``_notify_thread_by_inbox`` and
+    ``_notify_thread_by_web_push`` treat the dual users as inbox recipients
+    (unread notification, Inbox bus update, browser push like inbox users) and
     ``_notify_thread_by_email`` treats them as email recipients (rendering,
     ``mail.mail``, delivery tracking).
 
@@ -59,3 +60,8 @@ class MailThread(models.AbstractModel):
             kwargs['resend_existing'] = True
         return super()._notify_thread_by_email(
             message, _recipients_as(recipients_data, 'email'), msg_vals=msg_vals, **kwargs)
+
+    def _notify_thread_by_web_push(self, message, recipients_data, msg_vals=False, **kwargs):
+        # core pushes non-comment notifications (assignments, ...) to inbox users only
+        return super()._notify_thread_by_web_push(
+            message, _recipients_as(recipients_data, 'inbox'), msg_vals=msg_vals, **kwargs)

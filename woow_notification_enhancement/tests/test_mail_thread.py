@@ -5,6 +5,7 @@ from datetime import timedelta
 from unittest.mock import patch
 
 from odoo import fields
+from odoo.addons.mail.models import mail_thread as core_mail_thread
 from odoo.addons.mail.models.mail_thread import MailThread as CoreMailThread
 from odoo.addons.mail.tests.common import MailCommon, mail_new_test_user
 from odoo.tests import tagged
@@ -244,3 +245,31 @@ class TestNotificationDelivery(MailCommon):
         with patch.object(CoreMailThread, '_notify_thread_by_inbox', lambda *args, **kwargs: None):
             message, needaction_delta = self._post(partner)
         self._assert_email_recipient(message, needaction_delta, partner, self.user_both)
+
+    def test_web_push_like_inbox_users(self):
+        """Browser push: comments reach every recipient with a device; other
+        notifications (assignments, ...) reach inbox users, and dual users."""
+        users = self.user_email | self.user_inbox | self.user_both
+        self.env['mail.push.device'].get_web_push_vapid_public_key()  # server keys
+        endpoints = {user: f'https://push.example.com/{user.login}' for user in users}
+        self.env['mail.push.device'].sudo().create([{
+            'endpoint': endpoint,
+            'keys': json.dumps({'p256dh': 'test-p256dh', 'auth': 'test-auth'}),
+            'partner_id': user.partner_id.id,
+        } for user, endpoint in endpoints.items()])
+
+        def pushed(push_mock):
+            return {call.kwargs['device']['endpoint'] for call in push_mock.call_args_list}
+
+        with self.mock_mail_gateway(), patch.object(core_mail_thread, 'push_to_end_point') as push_mock:
+            self.test_record.with_user(self.user_admin).message_notify(
+                body='<p>Woow assignment</p>', partner_ids=users.partner_id.ids, subject='Assigned',
+            )
+        self.assertEqual(pushed(push_mock), {endpoints[self.user_inbox], endpoints[self.user_both]})
+
+        with self.mock_mail_gateway(), patch.object(core_mail_thread, 'push_to_end_point') as push_mock:
+            self.test_record.with_user(self.user_admin).message_post(
+                body='<p>Woow comment</p>', message_type='comment', subtype_xmlid='mail.mt_comment',
+                partner_ids=users.partner_id.ids,
+            )
+        self.assertEqual(pushed(push_mock), set(endpoints.values()))

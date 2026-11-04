@@ -22,6 +22,8 @@ Features:
 * One notification per message and user: it stays unread in the Inbox and
   tracks the email delivery (sent, failed, bounced, resend) like Odoo does for
   email users
+* Browser push notifications like Inbox users
+* Uninstallation sets the users back to "Handle by Emails"
 
 Usage:
 ------
@@ -35,6 +37,12 @@ Usage:
     'data': [
         'views/res_users_views.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'woow_notification_enhancement/static/src/**/*',
+        ],
+    },
+    'uninstall_hook': 'uninstall_hook',
     'installable': True,
     'application': False,
     'auto_install': False,

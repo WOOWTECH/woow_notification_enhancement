@@ -145,3 +145,31 @@ class TestBothNotificationType(MailCommon):
         user.with_user(user).write({'notification_type': 'email'})
         self.assertEqual(user.notification_type, 'email')
         self.assertNotIn(self.env.ref('mail.group_mail_notification_type_inbox'), user.groups_id)
+
+    def test_10_uninstall_hook(self):
+        """Uninstalling sets dual users (archived ones too) back to 'email' and
+        out of the inbox group, so a later group change keeps them 'email'."""
+        from odoo.addons.woow_notification_enhancement.hooks import uninstall_hook
+        inbox_group = self.env.ref('mail.group_mail_notification_type_inbox')
+        users = self.env['res.users'].create([{
+            'name': f'Test Uninstall {idx}',
+            'login': f'test_uninstall_{idx}',
+            'email': f'test_uninstall_{idx}@example.com',
+            'notification_type': 'both',
+        } for idx in range(2)])
+        users[1].action_archive()
+        inbox_user = self.env['res.users'].create({
+            'name': 'Test Uninstall Inbox',
+            'login': 'test_uninstall_inbox',
+            'email': 'test_uninstall_inbox@example.com',
+            'notification_type': 'inbox',
+        })
+
+        uninstall_hook(self.env)
+
+        for user in users:
+            self.assertEqual(user.notification_type, 'email')
+            self.assertNotIn(inbox_group, user.groups_id)
+        self.assertEqual(inbox_user.notification_type, 'inbox')
+        users[0].write({'groups_id': [Command.link(self.env.ref('base.group_partner_manager').id)]})
+        self.assertEqual(users[0].notification_type, 'email')
