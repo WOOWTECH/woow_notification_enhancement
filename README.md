@@ -63,6 +63,8 @@ After enabling "Handle by both ways":
 - **Email**: You will receive email notifications for messages, mentions, and activities
 - **Odoo Inbox**: The same notifications will appear in your Odoo inbox (bell icon)
 - **Tracking**: Both channels are linked - marking as read in inbox doesn't affect email (and vice versa)
+- **Delivery status**: the email is tracked like any Odoo notification email (delivered, failed, bounced); a failed email can be resent
+- **Browser push**: you get the same browser push notifications as "Handle in Odoo" users
 
 ---
 
@@ -70,13 +72,15 @@ After enabling "Handle by both ways":
 
 - **Internal Users Only**: This feature is only available for internal users. Portal users cannot use the "both ways" option due to security restrictions.
 - **Automatic Group Assignment**: When you enable "both ways", the system automatically adds you to the inbox notification group.
-- **Uninstallation**: If this module is uninstalled, users with "both ways" selected will automatically revert to the default "email" notification type.
+- **Uninstallation**: If this module is uninstalled, users with "both ways" selected will automatically revert to the default "email" notification type (and leave the inbox notification group).
 
 ---
 
 ## License
 
-This module is licensed under **LGPL-3** (GNU Lesser General Public License v3).
+This module is licensed under **LGPL-3** (GNU Lesser General Public License v3); see [LICENSE](LICENSE) and [COPYING](COPYING).
+
+Since 18.0.1.1.0 the module extends Odoo's own notification methods (`super()`) instead of replacing them, so Odoo fixes to those methods apply as they are released. See [CHANGELOG](woow_notification_enhancement/CHANGELOG.md).
 
 ---
 
@@ -168,6 +172,8 @@ Odoo 預設情況下，使用者只能選擇透過**電子郵件**或 **Odoo 收
 - **電子郵件**：您將收到訊息、提及和活動的電子郵件通知
 - **Odoo 收件匣**：相同的通知將出現在您的 Odoo 收件匣中（鈴鐺圖示）
 - **追蹤**：兩個管道相互連結 - 在收件匣中標記為已讀不會影響電子郵件（反之亦然）
+- **寄送狀態**：這封郵件和 Odoo 其他通知郵件一樣會追蹤狀態（已送達、失敗、退信），寄送失敗可以重新寄送
+- **瀏覽器推播**：和選「在 Odoo 中處理」的使用者收到一樣的瀏覽器推播通知
 
 ---
 
@@ -175,13 +181,15 @@ Odoo 預設情況下，使用者只能選擇透過**電子郵件**或 **Odoo 收
 
 - **僅限內部使用者**：此功能僅適用於內部使用者。基於安全限制，入口網站使用者無法使用「雙向處理」選項。
 - **自動群組指派**：啟用「雙向處理」時，系統會自動將您加入收件匣通知群組。
-- **解除安裝**：如果此模組被解除安裝，選擇「雙向處理」的使用者將自動恢復為預設的「電子郵件」通知類型。
+- **解除安裝**：如果此模組被解除安裝，選擇「雙向處理」的使用者將自動恢復為預設的「電子郵件」通知類型（並移出收件匣通知群組）。
 
 ---
 
 ## 授權
 
-此模組採用 **LGPL-3**（GNU 較寬鬆通用公共授權第 3 版）授權。
+此模組採用 **LGPL-3**（GNU 較寬鬆通用公共授權第 3 版）授權，全文見 [LICENSE](LICENSE) 與 [COPYING](COPYING)。
+
+自 18.0.1.1.0 起，本模組改為擴充（呼叫 `super()`）Odoo 本身的通知方法，不再取代它們，Odoo 對這些方法的修正會直接生效。詳見 [變更紀錄](woow_notification_enhancement/CHANGELOG.md)。
 
 ---
 
