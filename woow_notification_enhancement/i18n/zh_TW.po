@@ -1,0 +1,141 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* woow_notification_enhancement
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:00+0000\n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: woow_notification_enhancement
+#: model:ir.model,name:woow_notification_enhancement.model_mail_followers
+msgid "Document Followers"
+msgstr "單據關注者"
+
+#. module: woow_notification_enhancement
+#: model:ir.model,name:woow_notification_enhancement.model_mail_thread
+msgid "Email Thread"
+msgstr "電郵對話串"
+
+#. module: woow_notification_enhancement
+#: model:ir.model.fields.selection,name:woow_notification_enhancement.selection__res_users__notification_type__both
+msgid "Handle by both ways"
+msgstr "兩種方式都處理"
+
+#. module: woow_notification_enhancement
+#: model:ir.model.fields,field_description:woow_notification_enhancement.field_res_users__notification_type
+msgid "Notification"
+msgstr "通知"
+
+#. module: woow_notification_enhancement
+#: model:ir.model.constraint,message:woow_notification_enhancement.constraint_res_users_notification_type_both_internal_only
+msgid "Only internal users can receive notifications in both ways"
+msgstr "只有內部使用者可以同時用兩種方式接收通知"
+
+#. module: woow_notification_enhancement
+#: model:ir.model,name:woow_notification_enhancement.model_mail_resend_partner
+msgid "Partner with additional information for mail resend"
+msgstr "重新寄發信件使用之合作夥伴與添加資訊"
+
+#. module: woow_notification_enhancement
+#: model:ir.model.fields,help:woow_notification_enhancement.field_res_users__notification_type
+msgid ""
+"Policy on how to handle Chatter notifications:\n"
+"- Handle by Emails: notifications are sent to your email address\n"
+"- Handle in Odoo: notifications appear in your Odoo Inbox"
+msgstr ""
+"聊天視窗通知的處理方式：\n"
+"- 透過電子郵件處理：通知將發送至你的電郵地址\n"
+"- 在 Odoo 中處理：通知會在 Odoo 收件箱中顯示"
+
+#. module: woow_notification_enhancement
+#: model_terms:ir.ui.view,arch_db:woow_notification_enhancement.view_users_form_simple_modif_notification_both
+msgid ""
+"Policy on how to handle Chatter notifications:\n"
+"- Handle by Emails: notifications are sent to your email address\n"
+"- Handle in Odoo: notifications appear in your Odoo Inbox\n"
+"- Handle by both ways: notifications are sent to BOTH your email AND Odoo Inbox"
+msgstr ""
+"聊天視窗通知的處理方式：\n"
+"- 透過電子郵件處理：通知將發送至你的電郵地址\n"
+"- 在 Odoo 中處理：通知會在 Odoo 收件箱中顯示\n"
+"- 兩種方式都處理：通知會同時發送至你的電郵地址，並在 Odoo 收件箱中顯示"
+
+#. module: woow_notification_enhancement
+#: model:ir.model,name:woow_notification_enhancement.model_res_users
+msgid "User"
+msgstr "使用者"
+
+#. module: woow_notification_enhancement
+#: model:ir.module.module,shortdesc:base.module_woow_notification_enhancement
+msgid "Notification Enhancement - Both Ways"
+msgstr "通知強化：電子郵件與收件匣同時通知"
+
+#. module: woow_notification_enhancement
+#: model:ir.module.module,summary:base.module_woow_notification_enhancement
+msgid "Add \"Handle by both ways\" notification option"
+msgstr "新增「兩種方式都處理」的通知選項"
+
+#. module: woow_notification_enhancement
+#: model:ir.module.module,description:base.module_woow_notification_enhancement
+msgid ""
+"\n"
+"Notification Enhancement - Both Ways\n"
+"=====================================\n"
+"\n"
+"This module adds a new notification preference \"Handle by both ways\" that\n"
+"delivers messages to users via both email AND Odoo inbox simultaneously.\n"
+"\n"
+"Features:\n"
+"---------\n"
+"* New notification option: \"Handle by both ways\"\n"
+"* Users receive notifications in both their email and Odoo inbox\n"
+"* Only available for internal users (not portal users)\n"
+"* Seamlessly integrates with existing notification system: the dual users are\n"
+"  handed to Odoo's own inbox and email notification methods (no copy of core\n"
+"  code), so Odoo fixes in those methods apply as they are released\n"
+"* One notification per message and user: it stays unread in the Inbox and\n"
+"  tracks the email delivery (sent, failed, bounced, resend) like Odoo does for\n"
+"  email users\n"
+"* Browser push notifications like Inbox users\n"
+"* Uninstallation sets the users back to \"Handle by Emails\"\n"
+"\n"
+"Usage:\n"
+"------\n"
+"1. Go to User Preferences\n"
+"2. Select \"Handle by both ways\" under Notification section\n"
+"3. Now you will receive notifications in both email and Odoo inbox\n"
+msgstr ""
+"\n"
+"通知強化：電子郵件與收件匣同時通知\n"
+"=====================================\n"
+"\n"
+"這個模組新增通知偏好「兩種方式都處理」，訊息會同時以電子郵件與 Odoo 收件匣\n"
+"送給使用者。\n"
+"\n"
+"功能：\n"
+"---------\n"
+"* 新的通知選項：「兩種方式都處理」\n"
+"* 使用者會同時在電子郵件與 Odoo 收件匣收到通知\n"
+"* 只開放給內部使用者（不含入口網站使用者）\n"
+"* 與既有通知機制整合：這類使用者交給 Odoo 本身的收件匣與電子郵件通知方法處理\n"
+"  （沒有複製核心程式），Odoo 修正這些方法時會直接適用\n"
+"* 每則訊息、每位使用者只有一筆通知：在收件匣維持未讀，並和 Odoo 處理電子郵件\n"
+"  使用者一樣追蹤寄送狀態（已寄出、失敗、退信、重寄）\n"
+"* 和收件匣使用者一樣有瀏覽器推播通知\n"
+"* 解除安裝時，會把這些使用者改回「用信件處理」\n"
+"\n"
+"使用方式：\n"
+"------\n"
+"1. 開啟使用者偏好設定\n"
+"2. 在「通知」區選擇「兩種方式都處理」\n"
+"3. 之後通知會同時寄到電子郵件並出現在 Odoo 收件匣\n"

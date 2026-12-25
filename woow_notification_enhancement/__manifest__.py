@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Notification Enhancement - Both Ways',
-    'version': '18.0.1.1.0',
+    'version': '18.0.1.1.1',
     'category': 'Productivity/Discuss',
     'summary': 'Add "Handle by both ways" notification option',
     'description': """
